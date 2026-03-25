@@ -1,0 +1,62 @@
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+    margin: 0;
+}
+
+/* MAIN */
+.orders-container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* TITLE */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* EACH ORDER */
+.order-box {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+/* TEXT */
+.order-box p {
+    margin: 5px 0;
+}
+
+/* BUTTONS */
+.delete-btn {
+    margin-top: 10px;
+    padding: 6px 12px;
+    background: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.buttons {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.home-btn {
+    background: orange;
+    padding: 10px 20px;
+    border: none;
+    margin-right: 10px;
+}
+
+.delete-all-btn {
+    background: black;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+}

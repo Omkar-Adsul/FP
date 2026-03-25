@@ -151,6 +151,11 @@ transform:scale(1.05);
 padding:60px 7%;
 }
 
+.nav-item {
+    margin-left: 15px;
+    cursor: pointer;
+}
+
 .section-header{
 display:flex;
 justify-content:space-between;

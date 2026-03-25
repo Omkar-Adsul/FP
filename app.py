@@ -86,7 +86,7 @@ def book_detail(name):
             "image": "book1.webp",
             "desc": "Find your purpose in life."
         },
-        "psychology-money": {
+        "the-psychology-of-money": {
             "title": "The Psychology of Money",
             "price": 279,
             "image": "book3.webp",
@@ -160,16 +160,75 @@ def place_order():
     address = request.form['address']
     phone = request.form['phone']
 
-    order = {
-        "product": product,
-        "customer": customer,
-        "address": address,
-        "phone": phone
-    }
+    conn = get_db_connection()
+    cur = conn.cursor()
 
-    orders.append(order)
+    cur.execute(
+        "INSERT INTO orders (product, customer, address, phone) VALUES (%s, %s, %s, %s)",
+        (product, customer, address, phone)
+    )
 
-    return render_template('order_success.html', order=order)    
+    conn.commit()
+    cur.close()
+    conn.close()
+
+    return redirect(url_for('orders_page'))
+
+# store orders (if not already)
+orders = []
+
+# ORDERS PAGE
+@app.route('/orders')
+def orders_page():
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("SELECT id, product, customer, address, phone FROM orders")
+    rows = cur.fetchall()
+
+    cur.close()
+    conn.close()
+
+    orders = []
+
+    # ✅ LOOP IS REQUIRED
+    for row in rows:
+        orders.append({
+            "id": row[0],
+            "product": row[1],
+            "customer": row[2],
+            "address": row[3],
+            "phone": row[4]
+        })
+
+    return render_template('orders.html', orders=orders)
+
+@app.route('/delete_order/<int:id>')
+def delete_order(id):
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("DELETE FROM orders WHERE id = %s", (id,))
+
+    conn.commit()
+    cur.close()
+    conn.close()
+
+    return redirect(url_for('orders_page'))
+
+
+@app.route('/delete_all_orders')
+def delete_all_orders():
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("DELETE FROM orders")
+
+    conn.commit()
+    cur.close()
+    conn.close()
+
+    return redirect(url_for('orders_page')) 
 # RUN
 if __name__ == '__main__':
     app.run(debug=True)

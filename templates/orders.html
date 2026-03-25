@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='orders.css') }}">
+</head>
+
+<body>
+
+<div class="orders-container">
+
+    <h1>Your Orders</h1>
+
+    {% for order in orders %}
+        <div class="order-box">
+
+            <p><b>Product:</b> {{ order.product }}</p>
+            <p><b>Name:</b> {{ order.customer }}</p>
+            <p><b>Address:</b> {{ order.address }}</p>
+            <p><b>Phone:</b> {{ order.phone }}</p>
+
+            <a href="{{ url_for('delete_order', id=order.id) }}" 
+               onclick="return confirm('Delete this order?')">
+                <button class="delete-btn">Delete</button>
+            </a>
+
+        </div>
+    {% endfor %}
+
+    <div class="buttons">
+        <a href="/">
+            <button class="home-btn">Go to Home</button>
+        </a>
+
+        <a href="{{ url_for('delete_all_orders') }}" 
+           onclick="return confirm('Delete ALL orders?')">
+            <button class="delete-all-btn">Delete All Orders</button>
+        </a>
+    </div>
+
+</div>
+
+
+
+</div>
