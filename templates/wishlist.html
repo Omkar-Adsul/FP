@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wishlist</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='wishlist.css') }}">
+</head>
+
+<body>
+
+<div class="wishlist-container">
+
+    <h1>Your Wishlist</h1>
+
+    {% if wishlist|length == 0 %}
+        <p>No items in wishlist</p>
+    {% endif %}
+
+    {% for item in wishlist %}
+        <div class="wishlist-item">
+
+            <p>{{ item.product }}</p>
+
+            <!-- MOVE TO CART -->
+            <a href="{{ url_for('move_to_cart', id=item.id, name=item.product) }}">
+                <button class="cart-btn">Add to Cart</button>
+            </a>
+
+            <!-- BUY DIRECT -->
+            <a href="{{ url_for('checkout', name=item.product) }}">
+                <button class="buy-btn">Proceed to Buy</button>
+            </a>
+
+            <!-- DELETE -->
+            <a href="{{ url_for('delete_wishlist', id=item.id) }}">
+                <button class="delete-btn">Remove</button>
+            </a>
+
+        </div>
+    {% endfor %}
+
+    <a href="/">
+        <button class="home-btn">Go to Home</button>
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -43,14 +43,16 @@ Free Delivery on Orders Above ₹499
     <span>Account</span>
 </a>
 
-<div class="nav-item">
-<i class="fa fa-heart"></i>
-<span>Wishlist</span>
-</div>
+<a href="{{ url_for('wishlist_page') }}" class="nav-item">
+    <i class="fa fa-heart"></i>
+    <span>Wishlist</span>
+</a>
 
-<div class="nav-item cart">
-<i class="fa fa-shopping-cart"></i>
-<span>Cart</span>
+<a href="{{ url_for('cart_page') }}" class="nav-item cart">
+    <i class="fa fa-shopping-cart"></i>
+    <span>Cart</span>
+</a>
+
 <span class="cart-count">2</span>
 </div>
 

@@ -133,14 +133,51 @@ cart_items = []   # temporary cart (no database)
 # ADD TO CART
 @app.route('/add_to_cart/<name>')
 def add_to_cart(name):
-    cart_items.append(name)
-    return redirect(url_for('cart'))
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("INSERT INTO cart (product) VALUES (%s)", (name,))
+
+    conn.commit()
+    cur.close()
+    conn.close()
+
+    return redirect(url_for('cart_page'))
 
 
 # CART PAGE
 @app.route('/cart')
-def cart():
-    return render_template('cart.html', cart=cart_items)
+def cart_page():
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("SELECT id, product FROM cart")
+    rows = cur.fetchall()
+
+    cur.close()
+    conn.close()
+
+    cart = []
+    for row in rows:
+        cart.append({
+            "id": row[0],
+            "product": row[1]
+        })
+
+    return render_template('cart.html', cart=cart)
+
+@app.route('/delete_cart/<int:id>')
+def delete_cart(id):
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("DELETE FROM cart WHERE id = %s", (id,))
+
+    conn.commit()
+    cur.close()
+    conn.close()
+
+    return redirect(url_for('cart_page'))    
 
 
 # CHECKOUT PAGE
@@ -229,6 +266,69 @@ def delete_all_orders():
     conn.close()
 
     return redirect(url_for('orders_page')) 
+
+@app.route('/add_to_wishlist/<name>')
+def add_to_wishlist(name):
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("INSERT INTO wishlist (product) VALUES (%s)", (name,))
+
+    conn.commit()
+    cur.close()
+    conn.close()
+
+    return redirect(url_for('wishlist_page'))    
+
+@app.route('/wishlist')
+def wishlist_page():
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("SELECT id, product FROM wishlist")
+    rows = cur.fetchall()
+
+    cur.close()
+    conn.close()
+
+    wishlist = []
+    for row in rows:
+        wishlist.append({
+            "id": row[0],
+            "product": row[1]
+        })
+
+    return render_template('wishlist.html', wishlist=wishlist)
+
+@app.route('/delete_wishlist/<int:id>')
+def delete_wishlist(id):
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("DELETE FROM wishlist WHERE id = %s", (id,))
+
+    conn.commit()
+    cur.close()
+    conn.close()
+
+    return redirect(url_for('wishlist_page'))    
+
+@app.route('/move_to_cart/<int:id>/<name>')
+def move_to_cart(id, name):
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    # add to cart
+    cur.execute("INSERT INTO cart (product) VALUES (%s)", (name,))
+
+    # remove from wishlist
+    cur.execute("DELETE FROM wishlist WHERE id = %s", (id,))
+
+    conn.commit()
+    cur.close()
+    conn.close()
+
+    return redirect(url_for('wishlist_page'))    
 # RUN
 if __name__ == '__main__':
     app.run(debug=True)

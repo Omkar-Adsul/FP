@@ -1,0 +1,44 @@
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+}
+
+.wishlist-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.wishlist-item {
+    border-bottom: 1px solid #ddd;
+    padding: 10px;
+}
+
+button {
+    margin-right: 5px;
+    padding: 6px 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.cart-btn {
+    background: orange;
+}
+
+.buy-btn {
+    background: green;
+    color: white;
+}
+
+.delete-btn {
+    background: red;
+    color: white;
+}
+
+.home-btn {
+    margin-top: 20px;
+    background: black;
+    color: white;
+}
