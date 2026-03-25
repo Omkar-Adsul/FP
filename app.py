@@ -67,6 +67,9 @@ def register():
 
     return redirect(url_for('login'))
 
+
+
+
 @app.route('/book/<name>')
 def book_detail(name):
 
@@ -124,7 +127,49 @@ def book_detail(name):
     book = books.get(name)
 
     return render_template('book_detail.html', book=book)
+    
+cart_items = []   # temporary cart (no database)
 
+# ADD TO CART
+@app.route('/add_to_cart/<name>')
+def add_to_cart(name):
+    cart_items.append(name)
+    return redirect(url_for('cart'))
+
+
+# CART PAGE
+@app.route('/cart')
+def cart():
+    return render_template('cart.html', cart=cart_items)
+
+
+# CHECKOUT PAGE
+@app.route('/checkout/<name>')
+def checkout(name):
+    return render_template('checkout.html', name=name)
+
+from flask import request
+
+orders = []   # temporary storage
+
+# PLACE ORDER
+@app.route('/place_order', methods=['POST'])
+def place_order():
+    product = request.form['product']
+    customer = request.form['customer']
+    address = request.form['address']
+    phone = request.form['phone']
+
+    order = {
+        "product": product,
+        "customer": customer,
+        "address": address,
+        "phone": phone
+    }
+
+    orders.append(order)
+
+    return render_template('order_success.html', order=order)    
 # RUN
 if __name__ == '__main__':
     app.run(debug=True)

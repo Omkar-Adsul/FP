@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Slip</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='order.css') }}">
+</head>
+
+<body>
+
+<div class="slip">
+
+    <h1>Order Placed Successfully 🎉</h1>
+
+    <p><b>Product:</b> {{ order.product }}</p>
+    <p><b>Name:</b> {{ order.customer }}</p>
+    <p><b>Address:</b> {{ order.address }}</p>
+    <p><b>Phone:</b> {{ order.phone }}</p>
+
+    <!-- ✅ ADD HERE -->
+    <div class="home-btn">
+        <a href="/">
+            <button>Go to Home</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
