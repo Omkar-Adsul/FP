@@ -89,7 +89,9 @@ Free Delivery on Orders Above ₹499
 <img src="{{ url_for('static', filename='/book5.webp') }}">
 <h3>Atomic Habits</h3>
 <p class="price">₹299</p>
-<button>Buy Now</button>
+<a href="{{ url_for('book_detail', name='atomic-habits') }}" target="_blank">
+    <button>Buy Now</button>
+</a>
 </div>
 
 <div class="book">
@@ -97,7 +99,9 @@ Free Delivery on Orders Above ₹499
 <img src="{{ url_for('static', filename='/book1.webp') }}">
 <h3>Ikigai</h3>
 <p class="price">₹249</p>
-<button>Buy Now</button>
+<a href="{{ url_for('book_detail', name='ikigai') }}" target="_blank">
+    <button>Buy Now</button>
+</a>
 </div>
 
 <div class="book">
@@ -105,7 +109,9 @@ Free Delivery on Orders Above ₹499
 <img src="{{ url_for('static', filename='/book3.webp') }}">
 <h3>The Psychology Of Money</h3>
 <p class="price">₹279</p>
-<button>Buy Now</button>
+<a href="{{ url_for('book_detail', name='the-psychology-of-money') }}" target="_blank">
+    <button>Buy Now</button>
+</a>
 </div>
 
 <div class="book">
@@ -113,15 +119,19 @@ Free Delivery on Orders Above ₹499
 <img src="{{ url_for('static', filename='/book5.webp') }}">
 <h3>Deep Work</h3>
 <p class="price">₹199</p>
-<button>Buy Now</button>
+<a href="{{ url_for('book_detail', name='deep-work') }}" target="_blank">
+    <button>Buy Now</button>
+</a>
 </div>
 
 <div class="book">
 <span class="badge">-18%</span>
-<img src="{{ url_for('static', filename='/book8.jpg') }}">
+<img src="{{ url_for('static', filename='/book8.webp') }}">
 <h3>Rich Dad Poor Dad</h3>
 <p class="price">₹259</p>
-<button>Buy Now</button>
+<a href="{{ url_for('book_detail', name='rich-dad-poor-dad') }}" target="_blank">
+    <button>Buy Now</button>
+</a>
 </div>
 
 <div class="book">
@@ -129,7 +139,9 @@ Free Delivery on Orders Above ₹499
 <img src="{{ url_for('static', filename='/book6.webp') }}">
 <h3>Think Straight</h3>
 <p class="price">₹289</p>
-<button>Buy Now</button>
+<a href="{{ url_for('book_detail', name='think-straight') }}" target="_blank">
+    <button>Buy Now</button>
+</a>
 </div>
 
 <div class="book">
@@ -137,15 +149,19 @@ Free Delivery on Orders Above ₹499
 <img src="{{ url_for('static', filename='/book7.webp') }}">
 <h3>The Silent Patient</h3>
 <p class="price">₹269</p>
-<button>Buy Now</button>
+<a href="{{ url_for('book_detail', name='the-silent-patient') }}" target="_blank">
+    <button>Buy Now</button>
+</a>
 </div>
 
 <div class="book">
 <span class="badge">-30%</span>
-<img src="{{ url_for('static', filename='/book9.jpg') }}">
+<img src="{{ url_for('static', filename='/book9.webp') }}">
 <h3>Start With Why</h3>
 <p class="price">₹279</p>
-<button>Buy Now</button>
+<a href="{{ url_for('book_detail', name='start-with-why') }}" target="_blank">
+    <button>Buy Now</button>
+</a>
 </div>
 
 </div>

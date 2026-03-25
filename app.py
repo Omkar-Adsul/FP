@@ -9,7 +9,7 @@ def get_db_connection():
         host="localhost",
         database="storemybook",
         user="postgres",
-        password="omkar@22"   # 🔴 CHANGE THIS
+        password="omkar@22"  
     )
     return conn
 
@@ -67,7 +67,65 @@ def register():
 
     return redirect(url_for('login'))
 
+@app.route('/book/<name>')
+def book_detail(name):
+
+    books = {
+        "atomic-habits": {
+            "title": "Atomic Habits",
+            "price": 299,
+            "image": "book5.webp",
+            "desc": "Build good habits and break bad ones."
+        },
+        "ikigai": {
+            "title": "Ikigai",
+            "price": 249,
+            "image": "book1.webp",
+            "desc": "Find your purpose in life."
+        },
+        "psychology-money": {
+            "title": "The Psychology of Money",
+            "price": 279,
+            "image": "book3.webp",
+            "desc": "Understand how money works."
+        },
+        "deep-work": {
+            "title": "Deep Work",
+            "price": 199,
+            "image": "book5.webp",
+            "desc": "Focus deeply and achieve success."
+        },
+        "rich-dad-poor-dad": {
+            "title": "Rich Dad Poor Dad",
+            "price": 259,
+            "image": "book8.webp",
+            "desc": "Learn the secrets of wealth building."
+        },
+         "think-straight": {
+            "title": "Think Straight",
+            "price": 289,
+            "image": "book6.webp",
+            "desc": "Develop a clear and rational mindset."
+        },
+            "the-silent-patient":{
+            "title": "The Silent Patient",
+            "price": 269,
+            "image": "book7.webp",
+            "desc": "A psychological thriller about a mysterious patient."
+        },
+            "start-with-why":{
+            "title": "Start With Why",
+            "price": 279,
+            "image": "book9.webp",
+            "desc": "Discover the power of purpose-driven leadership."
+        }
+    }
+
+    book = books.get(name)
+
+    return render_template('book_detail.html', book=book)
 
 # RUN
 if __name__ == '__main__':
     app.run(debug=True)
+

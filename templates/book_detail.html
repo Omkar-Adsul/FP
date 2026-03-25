@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ book.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='book.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="book-image">
+        <img src="{{ url_for('static', filename=book.image) }}">
+    </div>
+
+    <div class="book-details">
+        <h1>{{ book.title }}</h1>
+
+        <p class="price">₹{{ book.price }}</p>
+
+        <p class="desc">{{ book.desc }}</p>
+
+        <button class="buy-btn">Proceed to Buy</button>
+        <button class="cart-btn">Add to Cart</button>
+
+    </div>
+
+</div>
+
+</body>
+</html>

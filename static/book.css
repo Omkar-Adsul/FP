@@ -1,0 +1,56 @@
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+    margin: 0;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+    gap: 40px;
+}
+
+
+.book-image img {
+    width: 300px;
+    height: auto;
+}
+
+/* DETAILS */
+.book-details {
+    max-width: 500px;
+}
+
+.book-details h1 {
+    font-size: 28px;
+}
+
+.price {
+    font-size: 22px;
+    color: green;
+    margin: 10px 0;
+}
+
+.desc {
+    margin: 20px 0;
+    color: #555;
+}
+
+/* BUTTONS */
+.buy-btn {
+    background: orange;
+    padding: 12px 20px;
+    border: none;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.cart-btn {
+    background: #333;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    cursor: pointer;
+}
