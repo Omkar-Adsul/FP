@@ -63,14 +63,14 @@ Free Delivery on Orders Above ₹499
 
 <!-- CATEGORIES -->
 <nav class="categories">
-<a href="#">Fiction</a>
-<a href="#">Non Fiction</a>
-<a href="#">Self Help</a>
-<a href="#">Business</a>
-<a href="#">Technology</a>
-<a href="#">Science</a>
-<a href="#">Engineering</a>
-<a href="#">Children</a>
+    <a href="{{ url_for('show_category', name='Fiction') }}">Fiction</a>
+    <a href="{{ url_for('show_category', name='Non Fiction') }}">Non Fiction</a>
+    <a href="{{ url_for('show_category', name='Self Help') }}">Self Help</a>
+    <a href="{{ url_for('show_category', name='Business') }}">Business</a>
+    <a href="{{ url_for('show_category', name='Technology') }}">Technology</a>
+    <a href="{{ url_for('show_category', name='Science') }}">Science</a>
+    <a href="{{ url_for('show_category', name='Engineering') }}">Engineering</a>
+    <a href="{{ url_for('show_category', name='Children') }}">Children</a>
 </nav>
 
 <!-- HERO -->
@@ -78,7 +78,7 @@ Free Delivery on Orders Above ₹499
 <div class="hero-text">
 <h1>Discover Your Next Favourite Book</h1>
 <p>Explore thousands of books at affordable prices</p>
-<button>Shop Now</button>
+<!-- <button>Shop Now</button> -->
 </div>
 </section>
 
@@ -176,42 +176,51 @@ Free Delivery on Orders Above ₹499
 
 </section>
 
-<!-- NEWSLETTER -->
 <section class="newsletter">
-<h2>Stay Updated</h2>
-<p>Subscribe to get latest book updates</p>
-<input type="email" placeholder="Enter your email">
-<button>Subscribe</button>
+    <div class="container-news">
+
+        <div class="news-text">
+            <h2>Stay Updated</h2>
+            <p>Get latest books & offers directly in your inbox</p>
+        </div>
+
+        <form action="{{ url_for('subscribe') }}" method="POST" class="news-form">
+            <input type="email" name="email" placeholder="Enter your email" required>
+            <button type="submit">Subscribe</button>
+        </form>
+
+        {% if message %}
+            <p class="success">{{ message }}</p>
+        {% endif %}
+
+    </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
+    <div class="container-footer">
 
-<div class="footer-grid">
+        <div class="footer-col">
+            <h3>StoreMyBook</h3>
+            <p>Buy and sell books easily at student-friendly prices.</p>
+        </div>
 
-<div>
-<h3>StoreMyBook</h3>
-<p>Student friendly book marketplace.</p>
-</div>
+        <div class="footer-col">
+            <h4>Links</h4>
+            <a href="/">Home</a>
+            <a href="#">Books</a>
+            <a href="#">Categories</a>
+        </div>
 
-<div>
-<h4>Quick Links</h4>
-<p>Home</p>
-<p>Books</p>
-<p>Categories</p>
-</div>
+        <div class="footer-col">
+            <h4>Help</h4>
+            <a href="#">Shipping</a>
+            <a href="#">Returns</a>
+            <a href="#">Support</a>
+        </div>
 
-<div>
-<h4>Help</h4>
-<p>Shipping</p>
-<p>Returns</p>
-<p>Support</p>
-</div>
+    </div>
 
-</div>
-
-<p class="copy">© 2025 StoreMyBook | CS-231 Field Project</p>
-
+    <p class="copy">© 2025 StoreMyBook</p>
 </footer>
 
 </body>

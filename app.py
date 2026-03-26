@@ -356,7 +356,52 @@ def search():
         if query in book["name"].lower():
             results.append(book)
 
-    return render_template('search.html', results=results, query=query)      
+    return render_template('search.html', results=results, query=query) 
+
+@app.route('/category/<name>')
+def category(name):
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("SELECT * FROM books WHERE category = %s", (name,))
+    books = cur.fetchall()
+
+    cur.close()
+    conn.close()
+
+    return render_template('category.html', books=books, category=name)
+
+@app.route('/category/<name>')
+def show_category(name):
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("SELECT * FROM books WHERE category = %s", (name,))
+    books = cur.fetchall()
+
+    cur.close()
+    conn.close()
+
+    return render_template('category.html', books=books, category=name)
+
+@app.route('/subscribe', methods=['POST'])
+def subscribe():
+    email = request.form['email']
+
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    try:
+        cur.execute("INSERT INTO subscribers (email) VALUES (%s)", (email,))
+        conn.commit()
+        message = "✅ Subscribed successfully!"
+    except:
+        message = "⚠️ Email already exists!"
+
+    cur.close()
+    conn.close()
+
+    return render_template('index.html', message=message)       
 # RUN
 if __name__ == '__main__':
     app.run(debug=True)
