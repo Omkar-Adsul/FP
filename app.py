@@ -328,7 +328,35 @@ def move_to_cart(id, name):
     cur.close()
     conn.close()
 
-    return redirect(url_for('wishlist_page'))    
+    return redirect(url_for('wishlist_page'))  
+
+@app.route('/search')
+def search():
+    query = request.args.get('query')
+
+    if not query:
+        return redirect(url_for('home'))
+
+    query = query.lower()
+
+    books = [
+        {"name": "Atomic Habits", "price": "₹299", "image": "book5.webp"},
+        {"name": "Ikigai", "price": "₹249", "image": "book1.webp"},
+        {"name": "The Psychology Of Money", "price": "₹279", "image": "book3.webp"},
+        {"name": "Deep Work", "price": "₹199", "image": "book5.webp"},
+        {"name": "Rich Dad Poor Dad", "price": "₹259", "image": "book8.jpg"},
+        {"name": "Think Straight", "price": "₹289", "image": "book6.webp"},
+        {"name": "The Silent Patient", "price": "₹269", "image": "book7.webp"},
+        {"name": "Start With Why", "price": "₹279", "image": "book9.jpg"}
+    ]
+
+    results = []
+
+    for book in books:
+        if query in book["name"].lower():
+            results.append(book)
+
+    return render_template('search.html', results=results, query=query)      
 # RUN
 if __name__ == '__main__':
     app.run(debug=True)

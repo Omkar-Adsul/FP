@@ -1,0 +1,85 @@
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* GRID */
+.book-grid {
+    display: flex;
+    justify-content: center;
+}
+
+/* CARD */
+.book {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* IMAGE */
+.book img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+}
+
+/* TITLE */
+.book h3 {
+    margin: 10px 0;
+}
+
+/* PRICE */
+.price {
+    color: green;
+    font-weight: bold;
+}
+
+/* BUTTONS */
+.book-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+button {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* COLORS */
+.cart-btn {
+    background: orange;
+    color: white;
+}
+
+.wishlist-btn {
+    background: crimson;
+    color: white;
+}
+
+.buy-btn {
+    background: green;
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* BACK BUTTON */
+.home-btn {
+    margin-top: 20px;
+    background: black;
+    color: white;
+}

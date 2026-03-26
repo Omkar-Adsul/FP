@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='search.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Results for "{{ query }}"</h2>
+
+    <div class="book-grid">
+
+        {% if results|length == 0 %}
+            <p>No results found</p>
+        {% endif %}
+
+        {% for book in results %}
+        <div class="book">
+
+            <!-- IMAGE -->
+            <img src="{{ url_for('static', filename=book.image) }}">
+
+            <!-- NAME -->
+            <h3>{{ book.name }}</h3>
+
+            <!-- PRICE -->
+            <p class="price">{{ book.price }}</p>
+
+            <!-- BUTTONS -->
+            <div class="book-buttons">
+
+                <a href="{{ url_for('add_to_cart', name=book.name, image=book.image) }}">
+                    <button class="cart-btn">Cart</button>
+                </a>
+
+                <a href="{{ url_for('add_to_wishlist', name=book.name, image=book.image) }}">
+                    <button class="wishlist-btn">❤</button>
+                </a>
+
+            </div>
+
+            <!-- BUY BUTTON -->
+            <a href="{{ url_for('checkout', name=book.name) }}">
+                <button class="buy-btn full">Buy Now</button>
+            </a>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <br>
+
+    <!-- BACK BUTTON -->
+    <a href="/">
+        <button class="home-btn">Go Back</button>
+    </a>
+
+</div>
+
+</body>
+</html>
