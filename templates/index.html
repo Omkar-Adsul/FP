@@ -38,12 +38,6 @@ Free Delivery on Orders Above ₹499
     <span>Orders</span>
 </a> 
 
-
-<a href="{{ url_for('login') }}" class="nav-item">
-    <i class="fa fa-user"></i>
-    <span>Account</span>
-</a>
-
 <a href="{{ url_for('wishlist_page') }}" class="nav-item">
     <i class="fa fa-heart"></i>
     <span>Wishlist</span>
@@ -54,14 +48,40 @@ Free Delivery on Orders Above ₹499
     <span>Cart</span>
 </a>
 
-<a href="{{ url_for('admin_panel') }}" class="admin-btn">
-    <i class="fa fa-user-shield"></i>
-    <span>Admin Panel</span>
-</a>
+<!-- ✅ LOGIN / PROFILE LOGIC -->
+{% if session.get('username') %}
 
+    <!-- 👤 PROFILE -->
+    <a href="{{ url_for('profile') }}" class="nav-item">
+        <i class="fa fa-user"></i>
+        <span>{{ session['username'] }}</span>
+    </a>
+
+    <!-- 🔐 LOGOUT -->
+    <a href="{{ url_for('logout') }}" class="nav-item">
+        <i class="fa fa-sign-out-alt"></i>
+        <span>Logout</span>
+    </a>
+
+    <!-- 🛡 ADMIN ONLY -->
+    {% if session.get('role') == 'admin' %}
+    <a href="{{ url_for('admin_panel') }}" class="admin-btn">
+        <i class="fa fa-user-shield"></i>
+        <span>Admin Panel</span>
+    </a>
+    {% endif %}
+
+{% else %}
+
+    <!-- 🔓 LOGIN -->
+    <a href="{{ url_for('login') }}" class="nav-item">
+        <i class="fa fa-user"></i>
+        <span>Login</span>
+    </a>
+
+{% endif %}
 
 <span class="cart-count">2</span>
-</div>
 
 </div>
 

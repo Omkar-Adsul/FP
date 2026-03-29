@@ -628,3 +628,11 @@ footer {
 .admin-btn:active {
     transform: scale(0.95);
 }
+
+.nav-item {
+    position: relative;
+}
+
+.nav-item span {
+    font-weight: 500;
+}

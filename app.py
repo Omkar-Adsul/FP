@@ -29,6 +29,28 @@ def home():
 
 
 # LOGIN PAGE
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    if request.method == 'POST':
+        username = request.form['username']
+        password = generate_password_hash(request.form['password'])
+
+        conn = get_db_connection()
+        cur = conn.cursor()
+
+        cur.execute(
+            "INSERT INTO users (username, password, role) VALUES (%s, %s, %s)",
+            (username, password, 'user')
+        )
+
+        conn.commit()
+        cur.close()
+        conn.close()
+
+        return redirect(url_for('login'))
+
+    return render_template('register.html')
+
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
@@ -38,53 +60,33 @@ def login():
         conn = get_db_connection()
         cur = conn.cursor()
 
-        cur.execute(
-            "SELECT * FROM users WHERE username=%s AND password=%s",
-            (username, password)
-        )
+        # 🔥 IMPORTANT: no password in SQL
+        cur.execute("SELECT id, username, password, role FROM users WHERE username=%s", (username,))
         user = cur.fetchone()
 
         cur.close()
         conn.close()
 
-        if user:
-            session['user'] = user[0]   # username
-            session['role'] = user[2]   # role
-            session['role'] = user[3]   # or correct column index
+        if user and check_password_hash(user[2], password):
 
-            print("LOGIN SUCCESS:", user)  # 🔍 DEBUG
+            session.clear()
 
-            # 🔥 ADMIN CHECK
-            if user[2] == 'admin':
-                print("ADMIN LOGIN")  # 🔍 DEBUG
-                return redirect('/admin')
+            session['user_id'] = user[0]
+            session['username'] = user[1]
+            session['role'] = user[3]
 
-            return redirect('/')
+            print("LOGIN SUCCESS:", session)
+
+            if user[3] == 'admin':
+                return redirect(url_for('admin_panel'))
+
+            return redirect(url_for('home'))
 
         else:
-            print("LOGIN FAILED")  # 🔍 DEBUG
+            print("LOGIN FAILED")
             return "Invalid Username or Password"
 
-    return render_template('login.html')
-
-@app.route('/register', methods=['POST'])
-def register():
-    username = request.form['username']
-    password = request.form['password']
-
-    conn = get_db_connection()
-    cur = conn.cursor()
-
-    cur.execute(
-        "INSERT INTO users (username, password, role) VALUES (%s, %s, %s)",
-        (username, password, 'user')
-    )
-
-    conn.commit()
-    cur.close()
-    conn.close()
-
-    return redirect('/login')    
+    return render_template('login.html')    
 
 @app.route('/logout')
 def logout():
@@ -93,9 +95,65 @@ def logout():
 
 @app.route('/admin')
 def admin_panel():
+    if session.get('role') == 'admin':
+        return render_template('admin.html')
+    return "Access Denied"
+
+@app.route('/profile')
+def profile():
+    if not session.get('user_id'):
+        return redirect(url_for('login'))
+
+    return render_template('profile.html')  
+
+@app.route('/view_users')
+def view_users():
+    # 🔐 Only admin can access
     if session.get('role') != 'admin':
         return "Access Denied"
-    return render_template('admin.html')
+
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("SELECT id, username, role FROM users")
+    users = cur.fetchall()
+
+    cur.close()
+    conn.close()
+
+    return render_template('view_users.html', users=users)
+
+@app.route('/make_admin/<int:id>')
+def make_admin(id):
+    if session.get('role') != 'admin':
+        return "Access Denied"
+
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("UPDATE users SET role='admin' WHERE id=%s", (id,))
+
+    conn.commit()
+    cur.close()
+    conn.close()
+
+    return redirect(url_for('view_users'))
+
+@app.route('/delete_user/<int:id>')
+def delete_user(id):
+    if session.get('role') != 'admin':
+        return "Access Denied"
+
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("DELETE FROM users WHERE id=%s", (id,))
+
+    conn.commit()
+    cur.close()
+    conn.close()
+
+    return redirect(url_for('view_users'))        
 
 
 
@@ -483,19 +541,7 @@ def delete_book_action(id):
     conn.close()
 
     return redirect(url_for('delete_book')) 
-
-@app.route('/view_users')
-def view_users():
-    conn = get_db_connection()
-    cur = conn.cursor()
-
-    cur.execute("SELECT id, username, email FROM users")
-    users = cur.fetchall()
-
-    cur.close()
-    conn.close()
-
-    return render_template('view_users.html', users=users)       
+    
 
 # RUN
 if __name__ == '__main__':

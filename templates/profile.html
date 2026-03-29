@@ -1,0 +1,6 @@
+<h2>My Profile</h2>
+
+<p><b>Username:</b> {{ session['username'] }}</p>
+<p><b>Role:</b> {{ session['role'] }}</p>
+
+<a href="{{ url_for('logout') }}">Logout</a>
