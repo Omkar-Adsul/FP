@@ -1,0 +1,27 @@
+<h2>All Orders (Admin)</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Product</th>
+        <th>Customer</th>
+        <th>Address</th>
+        <th>Phone</th>
+        <th>Action</th>
+    </tr>
+
+    {% for order in orders %}
+    <tr>
+        <td>{{ order.id }}</td>
+        <td>{{ order.username }}</td>
+        <td>{{ order.product }}</td>
+        <td>{{ order.customer }}</td>
+        <td>{{ order.address }}</td>
+        <td>{{ order.phone }}</td>
+        <td>
+            <a href="{{ url_for('delete_order_admin', id=order.id) }}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>

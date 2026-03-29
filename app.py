@@ -288,9 +288,9 @@ def place_order():
     cur = conn.cursor()
 
     cur.execute(
-        "INSERT INTO orders (product, customer, address, phone) VALUES (%s, %s, %s, %s)",
-        (product, customer, address, phone)
-    )
+    "INSERT INTO orders (product, customer, address, phone, user_id) VALUES (%s, %s, %s, %s, %s)",
+    (product, customer, address, phone, session['user_id'])
+)
 
     conn.commit()
     cur.close()
@@ -542,6 +542,57 @@ def delete_book_action(id):
 
     return redirect(url_for('delete_book')) 
     
+
+@app.route('/admin/orders')
+def admin_orders():
+    # 🔐 only admin allowed
+    if session.get('role') != 'admin':
+        return "Access Denied"
+
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    # 🔥 fetch all orders with user info
+    cur.execute("""
+        SELECT orders.id, orders.product, orders.customer,
+               orders.address, orders.phone, users.username
+        FROM orders
+        JOIN users ON orders.user_id = users.id
+    """)
+
+    rows = cur.fetchall()
+
+    cur.close()
+    conn.close()
+
+    orders = []
+    for row in rows:
+        orders.append({
+            "id": row[0],
+            "product": row[1],
+            "customer": row[2],
+            "address": row[3],
+            "phone": row[4],
+            "username": row[5]
+        })
+
+    return render_template('admin_orders.html', orders=orders)
+
+@app.route('/admin/delete_order/<int:id>')
+def delete_order_admin(id):
+    if session.get('role') != 'admin':
+        return "Access Denied"
+
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("DELETE FROM orders WHERE id=%s", (id,))
+
+    conn.commit()
+    cur.close()
+    conn.close()
+
+    return redirect(url_for('admin_orders'))        
 
 # RUN
 if __name__ == '__main__':
