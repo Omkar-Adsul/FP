@@ -13,30 +13,30 @@
         <img src="{{ url_for('static', filename=book.image) }}">
     </div>
 
-    <div class="book-details">
-        <h1>{{ book.title }}</h1>
+   <div class="book-details">
+    <h1>{{ book.title }}</h1>
 
-        <p class="price">₹{{ book.price }}</p>
+    <p class="price">₹{{ book.price }}</p>
 
-        <p class="desc">{{ book.desc }}</p>
+    <p class="desc">{{ book.desc }}</p>
 
-        <!-- Proceed to Buy -->
-        <a href="{{ url_for('checkout', name=book.title) }}">
-        <button class="buy-btn">Proceed to Buy</button>
-        </a>
+    <!-- BUTTONS -->
+    <div class="book-actions">
 
-        <!-- Add to Cart -->
-        <a href="{{ url_for('add_to_cart', name=book.title) }}">
-        <button class="cart-btn">Add to Cart</button>
-        </a>
+    <a href="{{ url_for('checkout', name=book.title) }}" class="btn buy-btn">
+        Proceed to Buy
+    </a>
 
-        <a href="{{ url_for('add_to_wishlist', name=book.title) }}">
-    <button class="wishlist-btn">Add to Wishlist</button>
-</a>
+    <a href="{{ url_for('add_to_cart', name=book.title) }}" class="btn cart-btn">
+        Add to Cart
+    </a>
 
+    <a href="{{ url_for('add_to_wishlist', name=book.title) }}" class="btn wishlist-btn">
+        Add to Wishlist
+    </a>
 
-
-    </div>
+</div>
+  </div>
 
 </div>
 

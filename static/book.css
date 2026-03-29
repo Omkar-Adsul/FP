@@ -54,3 +54,46 @@ body {
     border: none;
     cursor: pointer;
 }
+
+/* FORCE FIX BUTTONS */
+.book-actions {
+    display: flex !important;
+    gap: 20px !important;
+    align-items: center !important;
+    margin-top: 20px !important;
+}
+
+/* REMOVE UNDERLINE COMPLETELY */
+.book-actions a,
+.book-actions a:visited,
+.book-actions a:hover,
+.book-actions a:active {
+    text-decoration: none !important;
+}
+
+/* FORCE BUTTON STYLE */
+.book-actions .btn {
+    display: inline-block !important;
+    padding: 12px 20px !important;
+    min-width: 160px !important;
+    text-align: center !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+}
+
+/* COLORS */
+.buy-btn {
+    background: #f59e0b !important;
+    color: white !important;
+}
+
+.cart-btn {
+    background: #333 !important;
+    color: white !important;
+}
+
+.wishlist-btn {
+    background: #fff !important;
+    color: #333 !important;
+    border: 1px solid #ccc !important;
+}
