@@ -304,18 +304,25 @@ orders = []
 # ORDERS PAGE
 @app.route('/orders')
 def orders_page():
+    # 🔐 ensure login
+    if not session.get('user_id'):
+        return redirect(url_for('login'))
+
     conn = get_db_connection()
     cur = conn.cursor()
 
-    cur.execute("SELECT id, product, customer, address, phone FROM orders")
+    # ✅ ONLY current user's orders
+    cur.execute(
+        "SELECT id, product, customer, address, phone FROM orders WHERE user_id=%s",
+        (session['user_id'],)
+    )
+
     rows = cur.fetchall()
 
     cur.close()
     conn.close()
 
     orders = []
-
-    # ✅ LOOP IS REQUIRED
     for row in rows:
         orders.append({
             "id": row[0],
