@@ -1,0 +1,35 @@
+body {
+    font-family: Arial;
+    background-color: #f5f5f5;
+}
+
+.admin-container {
+    width: 80%;
+    margin: auto;
+    text-align: center;
+}
+
+h1 {
+    margin: 20px;
+    color: #333;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px gray;
+}
+
+.card a {
+    display: block;
+    margin: 10px;
+    text-decoration: none;
+    color: #ff523b;
+    font-weight: bold;
+}
+
+.card a:hover {
+    color: black;
+}

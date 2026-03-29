@@ -1,32 +1,33 @@
-<h2>Admin Panel</h2>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
 
-<h3>Add New Book</h3>
+<body>
 
-<form action="/add_book" method="POST" enctype="multipart/form-data">
-    <input type="text" name="title" placeholder="Book Title" required><br><br>
+<div class="admin-container">
 
-    <input type="number" name="price" placeholder="Price" required><br><br>
+    <h1>Admin Dashboard</h1>
 
-    <input type="text" name="desc" placeholder="Description" required><br><br>
+    <div class="card">
+        <h3>Manage Books</h3>
+        <a href="#">Add Book</a>
+        <a href="#">Delete Book</a>
+    </div>
 
-    <input type="file" name="image" required><br><br>
+    <div class="card">
+        <h3>Users</h3>
+        <a href="#">View Users</a>
+    </div>
 
-    <button type="submit">Add Book</button>
-</form>
+    <div class="card">
+        <h3>Orders</h3>
+        <a href="#">View Orders</a>
+    </div>
 
-<hr>
+</div>
 
-<h3>Books</h3>
-
-{% for book in books %}
-    <p>{{ book.title }} - ₹{{ book.price }}</p>
-    <img src="{{ url_for('static', filename='uploads/' + book.image) }}" width="100">
-{% endfor %}
-
-<hr>
-
-<h3>Orders</h3>
-
-{% for order in orders %}
-    <p>User: {{ order.user_id }} | {{ order.book_title }} | ₹{{ order.price }}</p>
-{% endfor %}
+</body>
+</html>

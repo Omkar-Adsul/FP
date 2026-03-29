@@ -1,7 +1,13 @@
 from flask import Flask, render_template, request, redirect, url_for
 import psycopg2
 
+from werkzeug.security import generate_password_hash, check_password_hash
+from flask import session
+
 app = Flask(__name__)
+
+
+app.secret_key = "mysecret123"
 
 # PostgreSQL connection
 def get_db_connection():
@@ -40,14 +46,25 @@ def login():
         conn.close()
 
         if user:
-            return redirect(url_for('home'))
+            session['user'] = user[0]   # username
+            session['role'] = user[2]   # role
+            session['role'] = user[3]   # or correct column index
+
+            print("LOGIN SUCCESS:", user)  # 🔍 DEBUG
+
+            # 🔥 ADMIN CHECK
+            if user[2] == 'admin':
+                print("ADMIN LOGIN")  # 🔍 DEBUG
+                return redirect('/admin')
+
+            return redirect('/')
+
         else:
+            print("LOGIN FAILED")  # 🔍 DEBUG
             return "Invalid Username or Password"
 
     return render_template('login.html')
 
-
-# REGISTER
 @app.route('/register', methods=['POST'])
 def register():
     username = request.form['username']
@@ -57,17 +74,50 @@ def register():
     cur = conn.cursor()
 
     cur.execute(
-        "INSERT INTO users (username, password) VALUES (%s, %s)",
-        (username, password)
+        "INSERT INTO users (username, password, role) VALUES (%s, %s, %s)",
+        (username, password, 'user')
     )
 
     conn.commit()
     cur.close()
     conn.close()
 
-    return redirect(url_for('login'))
+    return redirect('/login')    
 
+@app.route('/logout')
+def logout():
+    session.clear()
+    return redirect(url_for('home'))
 
+@app.route('/admin')
+def admin_panel():
+    if session.get('role') != 'admin':
+        return "Access Denied"
+    return render_template('admin.html')
+
+@app.route('/add_book', methods=['POST'])
+def add_book():
+    if not session.get('admin'):
+        return "Access Denied"
+
+    name = request.form['name']
+    price = request.form['price']
+    image = request.form['image']
+    category = request.form['category']
+
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute(
+        "INSERT INTO books (name, price, image, category) VALUES (%s, %s, %s, %s)",
+        (name, price, image, category)
+    )
+
+    conn.commit()
+    cur.close()
+    conn.close()
+
+    return redirect(url_for('admin_panel'))        
 
 
 @app.route('/book/<name>')
@@ -401,7 +451,12 @@ def subscribe():
     cur.close()
     conn.close()
 
-    return render_template('index.html', message=message)       
+    return render_template('index.html', message=message)  
+
+from werkzeug.security import generate_password_hash
+
+ 
+
 # RUN
 if __name__ == '__main__':
     app.run(debug=True)
