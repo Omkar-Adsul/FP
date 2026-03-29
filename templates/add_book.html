@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Book</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+        }
+
+        .form-container {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #cc0000;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-container">
+    <h2>Add Book</h2>
+
+    <!-- IMPORTANT: enctype -->
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="text" name="name" placeholder="Book Name" required>
+        <input type="number" name="price" placeholder="Price" required>
+        <input type="text" name="category" placeholder="Category" required>
+
+        <!-- FILE UPLOAD -->
+        <input type="file" name="image" required>
+
+        <button type="submit">Add Book</button>
+    </form>
+</div>
+
+</body>
+</html>

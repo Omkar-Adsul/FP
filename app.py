@@ -4,6 +4,8 @@ import psycopg2
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask import session
 
+import os
+
 app = Flask(__name__)
 
 
@@ -95,29 +97,6 @@ def admin_panel():
         return "Access Denied"
     return render_template('admin.html')
 
-@app.route('/add_book', methods=['POST'])
-def add_book():
-    if not session.get('admin'):
-        return "Access Denied"
-
-    name = request.form['name']
-    price = request.form['price']
-    image = request.form['image']
-    category = request.form['category']
-
-    conn = get_db_connection()
-    cur = conn.cursor()
-
-    cur.execute(
-        "INSERT INTO books (name, price, image, category) VALUES (%s, %s, %s, %s)",
-        (name, price, image, category)
-    )
-
-    conn.commit()
-    cur.close()
-    conn.close()
-
-    return redirect(url_for('admin_panel'))        
 
 
 @app.route('/book/<name>')
@@ -384,30 +363,21 @@ def move_to_cart(id, name):
 def search():
     query = request.args.get('query')
 
-    if not query:
-        return redirect(url_for('home'))
+    conn = get_db_connection()
+    cur = conn.cursor()
 
-    query = query.lower()
+    cur.execute(
+        "SELECT * FROM books WHERE name ILIKE %s",
+        ('%' + query + '%',)
+    )
 
-    books = [
-        {"name": "Atomic Habits", "price": "₹299", "image": "book5.webp"},
-        {"name": "Ikigai", "price": "₹249", "image": "book1.webp"},
-        {"name": "The Psychology Of Money", "price": "₹279", "image": "book3.webp"},
-        {"name": "Deep Work", "price": "₹199", "image": "book5.webp"},
-        {"name": "Rich Dad Poor Dad", "price": "₹259", "image": "book8.jpg"},
-        {"name": "Think Straight", "price": "₹289", "image": "book6.webp"},
-        {"name": "The Silent Patient", "price": "₹269", "image": "book7.webp"},
-        {"name": "Start With Why", "price": "₹279", "image": "book9.jpg"}
-    ]
+    books = cur.fetchall()
 
-    results = []
+    cur.close()
+    conn.close()
 
-    for book in books:
-        if query in book["name"].lower():
-            results.append(book)
-
-    return render_template('search.html', results=results, query=query) 
-
+    return render_template('search.html', results=books, query=query)
+    
 @app.route('/category/<name>')
 def category(name):
     conn = get_db_connection()
@@ -455,7 +425,77 @@ def subscribe():
 
 from werkzeug.security import generate_password_hash
 
- 
+@app.route('/add_book', methods=['GET', 'POST'])
+def add_book():
+    if request.method == 'POST':
+        name = request.form['name']
+        price = request.form['price']
+        category = request.form['category']
+
+        image_file = request.files['image']
+
+        # Save image to static/images
+        image_path = os.path.join('static', image_file.filename)
+        image_file.save(image_path)
+
+        # Save path in DB
+        db_path = '/' + image_path   # for HTML use
+
+        conn = get_db_connection()
+        cur = conn.cursor()
+
+        cur.execute(
+            "INSERT INTO books (name, price, image, category) VALUES (%s, %s, %s, %s)",
+            (name, price, db_path, category)
+        )
+
+        conn.commit()
+        cur.close()
+        conn.close()
+
+        return redirect(url_for('admin_panel'))
+
+    return render_template('add_book.html')
+
+@app.route('/delete_book')
+def delete_book():
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("SELECT * FROM books")
+    books = cur.fetchall()
+
+    cur.close()
+    conn.close()
+
+    return render_template('delete_book.html', books=books)
+
+
+@app.route('/delete_book/<int:id>')
+def delete_book_action(id):
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("DELETE FROM books WHERE id=%s", (id,))
+    conn.commit()
+
+    cur.close()
+    conn.close()
+
+    return redirect(url_for('delete_book')) 
+
+@app.route('/view_users')
+def view_users():
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("SELECT id, username, email FROM users")
+    users = cur.fetchall()
+
+    cur.close()
+    conn.close()
+
+    return render_template('view_users.html', users=users)       
 
 # RUN
 if __name__ == '__main__':

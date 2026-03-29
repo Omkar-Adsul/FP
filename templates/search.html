@@ -21,29 +21,29 @@
         <div class="book">
 
             <!-- IMAGE -->
-            <img src="{{ url_for('static', filename=book.image) }}">
+            <img src="{% if book[3].startswith('/static') %}{{ book[3] }}{% else %}{{ url_for('static', filename=book[3]) }}{% endif %}" width="150">
 
             <!-- NAME -->
-            <h3>{{ book.name }}</h3>
+            <h3>{{ book[1] }}</h3>
 
             <!-- PRICE -->
-            <p class="price">{{ book.price }}</p>
+            <p class="price">₹{{ book[2] }}</p>
 
             <!-- BUTTONS -->
             <div class="book-buttons">
 
-                <a href="{{ url_for('add_to_cart', name=book.name, image=book.image) }}">
+                <a href="{{ url_for('add_to_cart', name=book[1], image=book[3]) }}">
                     <button class="cart-btn">Cart</button>
                 </a>
 
-                <a href="{{ url_for('add_to_wishlist', name=book.name, image=book.image) }}">
+                <a href="{{ url_for('add_to_wishlist', name=book[1], image=book[3]) }}">
                     <button class="wishlist-btn">❤</button>
                 </a>
 
             </div>
 
             <!-- BUY BUTTON -->
-            <a href="{{ url_for('checkout', name=book.name) }}">
+            <a href="{{ url_for('checkout', name=book[1]) }}">
                 <button class="buy-btn full">Buy Now</button>
             </a>
 

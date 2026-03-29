@@ -12,14 +12,13 @@
     <h1>Admin Dashboard</h1>
 
     <div class="card">
-        <h3>Manage Books</h3>
-        <a href="#">Add Book</a>
-        <a href="#">Delete Book</a>
-    </div>
+    <h3>Manage Books</h3>
+    <a href="{{ url_for('add_book') }}" class="admin-btn">Add Book</a>
+    <a href="{{ url_for('delete_book') }}" class="admin-btn">Delete Book</a>
+</div>
 
     <div class="card">
-        <h3>Users</h3>
-        <a href="#">View Users</a>
+        <<a href="{{ url_for('view_users') }}" class="admin-btn">View Users</a>
     </div>
 
     <div class="card">
