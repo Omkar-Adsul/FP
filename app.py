@@ -599,7 +599,87 @@ def delete_order_admin(id):
     cur.close()
     conn.close()
 
-    return redirect(url_for('admin_orders'))        
+    return redirect(url_for('admin_orders'))     
+
+
+from flask import session
+
+@app.route('/submit_feedback', methods=['POST'])
+def submit_feedback():
+    if 'user_id' not in session:
+        return redirect('/login')
+
+    message = request.form['message']
+
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute(
+        "INSERT INTO feedback (message, user_id) VALUES (%s, %s)",
+        (message, session['user_id'])
+    )
+
+    conn.commit()
+    cur.close()
+    conn.close()
+
+    return redirect('/')
+
+  
+    
+@app.route('/admin/feedback')
+def view_feedback():
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("""
+        SELECT feedback.id, feedback.message, users.username, feedback.created_at
+        FROM feedback
+        JOIN users ON feedback.user_id = users.id
+        ORDER BY feedback.id DESC
+    """)
+
+    feedbacks = cur.fetchall()
+
+    cur.close()
+    conn.close()
+
+    return render_template('admin_feedback.html', feedbacks=feedbacks)
+
+@app.route('/delete_feedback/<int:id>', methods=['POST'])
+def delete_feedback(id):
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("DELETE FROM feedback WHERE id = %s", (id,))
+    conn.commit()
+
+    cur.close()
+    conn.close()
+
+    return redirect('/admin/feedback')
+
+@app.route('/my_feedback')
+def my_feedback():
+    if 'user_id' not in session or 'admin' in session:
+        return redirect('/')
+
+    conn = get_db_connection()
+    cur = conn.cursor()
+
+    cur.execute("""
+        SELECT message, created_at
+        FROM feedback
+        WHERE user_id = %s
+        ORDER BY id DESC
+    """, (session['user_id'],))
+
+    feedbacks = cur.fetchall()
+
+    cur.close()
+    conn.close()
+
+    return render_template('my_feedback.html', feedbacks=feedbacks)                     
 
 # RUN
 if __name__ == '__main__':

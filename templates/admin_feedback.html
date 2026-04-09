@@ -1,0 +1,13 @@
+<h2>User Feedback</h2>
+
+{% for fb in feedbacks %}
+<div style="border:1px solid black; margin:10px; padding:10px;">
+    <p><b>User:</b> {{ fb[2] }}</p>
+    <p><b>Message:</b> {{ fb[1] }}</p>
+    <p><b>Date:</b> {{ fb[3] }}</p>
+
+    <form action="/delete_feedback/{{ fb[0] }}" method="POST">
+    <button type="submit">Delete</button>
+</form>
+</div>
+{% endfor %}

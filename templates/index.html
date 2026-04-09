@@ -48,6 +48,7 @@ Free Delivery on Orders Above ₹499
     <span>Cart</span>
 </a>
 
+
 <!-- ✅ LOGIN / PROFILE LOGIC -->
 {% if session.get('username') %}
 
@@ -81,7 +82,9 @@ Free Delivery on Orders Above ₹499
 
 {% endif %}
 
-<span class="cart-count">2</span>
+{% if 'admin' not in session %}
+    <a href="/my_feedback">My Feedback</a>
+{% endif %}
 
 </div>
 
@@ -218,6 +221,13 @@ Free Delivery on Orders Above ₹499
         {% if message %}
             <p class="success">{{ message }}</p>
         {% endif %}
+
+        <h2>Give Feedback</h2>
+
+<form action="/submit_feedback" method="POST">
+    <textarea name="message" placeholder="Write your feedback..." required></textarea><br><br>
+    <button type="submit">Submit Feedback</button>
+</form>
 
     </div>
 </section>

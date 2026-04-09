@@ -1,0 +1,8 @@
+<h2>My Feedback</h2>
+
+{% for fb in feedbacks %}
+<div style="border:1px solid black; margin:10px; padding:10px;">
+    <p><b>Message:</b> {{ fb[0] }}</p>
+    <p><b>Date:</b> {{ fb[1] }}</p>
+</div>
+{% endfor %}
