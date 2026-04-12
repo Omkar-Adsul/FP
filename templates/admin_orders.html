@@ -1,27 +1,135 @@
-<h2>All Orders (Admin)</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>All Orders - Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<table border="1" cellpadding="10">
-    <tr>
-        <th>ID</th>
-        <th>User</th>
-        <th>Product</th>
-        <th>Customer</th>
-        <th>Address</th>
-        <th>Phone</th>
-        <th>Action</th>
-    </tr>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
 
-    {% for order in orders %}
-    <tr>
-        <td>{{ order.id }}</td>
-        <td>{{ order.username }}</td>
-        <td>{{ order.product }}</td>
-        <td>{{ order.customer }}</td>
-        <td>{{ order.address }}</td>
-        <td>{{ order.phone }}</td>
-        <td>
-            <a href="{{ url_for('delete_order_admin', id=order.id) }}">Delete</a>
-        </td>
-    </tr>
-    {% endfor %}
+body {
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    padding: 20px;
+}
+
+/* Heading */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Table Container */
+.table-container {
+    overflow-x: auto;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 15px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Header */
+th {
+    background: rgba(0,0,0,0.5);
+    padding: 12px;
+    text-align: center;
+}
+
+/* Rows */
+td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Hover Effect */
+tr:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+/* Delete Button */
+.delete-btn {
+    background: #ff4b2b;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.delete-btn:hover {
+    background: red;
+}
+
+/* Back button */
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #ccc;
+    text-decoration: none;
+}
+
+/* Responsive */
+@media(max-width: 600px) {
+    th, td {
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>📦 All Orders (Admin)</h2>
+
+<div class="table-container">
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>User</th>
+    <th>Product</th>
+    <th>Customer</th>
+    <th>Address</th>
+    <th>Phone</th>
+    <th>Action</th>
+</tr>
+
+{% for order in orders %}
+<tr>
+    <td>{{ order.id }}</td>
+    <td>{{ order.username }}</td>
+    <td>{{ order.product }}</td>
+    <td>{{ order.customer }}</td>
+    <td>{{ order.address }}</td>
+    <td>{{ order.phone }}</td>
+    <td>
+        <a href="{{ url_for('delete_order_admin', id=order.id) }}" class="delete-btn">
+            Delete
+        </a>
+    </td>
+</tr>
+{% endfor %}
+
 </table>
+</div>
+
+<a href="/admin" class="back">⬅ Back to Dashboard</a>
+
+</body>
+</html>

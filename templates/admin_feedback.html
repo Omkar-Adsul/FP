@@ -1,13 +1,109 @@
-<h2>User Feedback</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>User Feedback</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    padding: 20px;
+}
+
+/* Heading */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Container */
+.feedback-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+/* Card */
+.feedback-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.feedback-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Text */
+.feedback-card p {
+    margin: 5px 0;
+}
+
+/* Labels */
+.label {
+    font-weight: bold;
+    color: #ffb347;
+}
+
+/* Delete button */
+.delete-btn {
+    margin-top: 10px;
+    background: #ff4b2b;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.delete-btn:hover {
+    background: red;
+}
+
+/* Responsive */
+@media(max-width: 600px) {
+    .feedback-card {
+        padding: 12px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>💬 User Feedback</h2>
+
+<div class="feedback-container">
 
 {% for fb in feedbacks %}
-<div style="border:1px solid black; margin:10px; padding:10px;">
-    <p><b>User:</b> {{ fb[2] }}</p>
-    <p><b>Message:</b> {{ fb[1] }}</p>
-    <p><b>Date:</b> {{ fb[3] }}</p>
+<div class="feedback-card">
+
+    <p><span class="label">User:</span> {{ fb[2] }}</p>
+    <p><span class="label">Message:</span> {{ fb[1] }}</p>
+    <p><span class="label">Date:</span> {{ fb[3] }}</p>
 
     <form action="/delete_feedback/{{ fb[0] }}" method="POST">
-    <button type="submit">Delete</button>
-</form>
+        <button type="submit" class="delete-btn">Delete</button>
+    </form>
+
 </div>
 {% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -2,38 +2,252 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Login - StoreMyBook</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+<title>StoreMyBook | Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: row;
+}
+
+/* LEFT IMAGE */
+.left {
+    flex: 1;
+    background: url("https://images.unsplash.com/photo-1495446815901-a7297e633e8d?q=80&w=1920") no-repeat center center/cover;
+    position: relative;
+}
+
+.left::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.left-text {
+    position: absolute;
+    bottom: 40px;
+    left: 30px;
+    color: white;
+}
+
+.left-text h1 {
+    font-size: 32px;
+}
+
+.left-text p {
+    font-size: 14px;
+}
+
+/* RIGHT SIDE */
+.right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f4f4f4;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 360px;
+}
+
+/* Flash */
+.flash {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    color: white;
+}
+.success { background: #28a745; }
+.error { background: #dc3545; }
+
+/* Heading */
+h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* Password toggle */
+.password-box {
+    position: relative;
+}
+.toggle {
+    position: absolute;
+    right: 10px;
+    top: 12px;
+    cursor: pointer;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+
+/* Divider */
+.divider {
+    text-align: center;
+    margin: 10px 0;
+}
+
+/* Strength */
+.strength {
+    font-size: 12px;
+}
+
+/* 📱 MOBILE FIX (IMPORTANT) */
+@media (max-width: 768px) {
+
+    body {
+        flex-direction: column;
+    }
+
+    .left {
+        height: 200px;
+    }
+
+    .left-text {
+        bottom: 15px;
+        left: 15px;
+    }
+
+    .left-text h1 {
+        font-size: 22px;
+    }
+
+    .left-text p {
+        font-size: 12px;
+    }
+
+    .right {
+        flex: none;
+        height: auto;
+        padding: 20px;
+    }
+}
+
+/* EXTRA SMALL DEVICES */
+@media (max-width: 400px) {
+
+    .container {
+        max-width: 100%;
+    }
+
+    input {
+        font-size: 13px;
+    }
+
+    button {
+        font-size: 14px;
+    }
+}
+</style>
 </head>
 
 <body>
 
+<!-- LEFT -->
+<div class="left">
+    <div class="left-text">
+        <h1>StoreMyBook</h1>
+        <p>Buy • Sell • Exchange Books</p>
+    </div>
+</div>
+
+<!-- RIGHT -->
+<div class="right">
 <div class="container">
 
-    <!-- LOGIN -->
-    <div class="form-box">
-        <h2>Login</h2>
+    <!-- Flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
 
-        <form method="POST" action="{{ url_for('login') }}">
-            <input type="text" name="username" placeholder="Username" required>
-            <input type="password" name="password" placeholder="Password" required>
+    <h2>Login</h2>
 
-            <button type="submit">Login</button>
-        </form>
+    <form method="POST" action="/login">
+        <input type="text" name="username" placeholder="Username" required>
 
-        <p class="switch">Don't have an account?</p>
+        <div class="password-box">
+            <input type="password" id="password" name="password" placeholder="Password" required>
+            <span class="toggle" onclick="togglePassword()">👁</span>
+        </div>
 
-        <!-- REGISTER -->
-        <form method="POST" action="{{ url_for('register') }}">
-            <input type="text" name="username" placeholder="New Username" required>
-            <input type="password" name="password" placeholder="New Password" required>
+        <button type="submit">Login</button>
+    </form>
 
-            <button type="submit">Register</button>
-        </form>
+    <div class="divider">OR</div>
 
-    </div>
+    <form method="POST" action="/register">
+        <input type="text" name="username" placeholder="New Username" required>
+
+        <input type="password" name="password" placeholder="New Password" onkeyup="checkStrength(this.value)" required>
+        <div class="strength" id="strengthText"></div>
+
+        <button type="submit">Register</button>
+    </form>
 
 </div>
+</div>
+
+<script>
+function togglePassword() {
+    let pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+
+function checkStrength(password) {
+    let text = document.getElementById("strengthText");
+
+    if (password.length < 4) {
+        text.innerHTML = "Weak 🔴";
+        text.style.color = "red";
+    } else if (password.length < 8) {
+        text.innerHTML = "Medium 🟡";
+        text.style.color = "orange";
+    } else {
+        text.innerHTML = "Strong 🟢";
+        text.style.color = "green";
+    }
+}
+</script>
 
 </body>
 </html>

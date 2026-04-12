@@ -1,16 +1,118 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Delete Book</title>
+<meta charset="UTF-8">
+<title>Delete Books - StoreMyBook</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Header */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Table container */
+.table-container {
+    overflow-x: auto;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 15px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: white;
+}
+
+/* Head */
+th {
+    background: rgba(0,0,0,0.4);
+    padding: 12px;
+    text-align: center;
+}
+
+/* Rows */
+td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Hover */
+tr:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+/* Image */
+img {
+    width: 60px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Delete Button */
+.delete-btn {
+    background: #ff4b2b;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.delete-btn:hover {
+    background: red;
+}
+
+/* Back button */
+.back {
+    display: block;
+    margin: 20px auto;
+    text-align: center;
+    text-decoration: none;
+    color: #ccc;
+}
+
+/* Responsive */
+@media(max-width: 600px) {
+    th, td {
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+</style>
+
 </head>
+
 <body>
 
-<h2>Delete Book</h2>
+<h2>🗑 Delete Books</h2>
 
-<table border="1">
+<div class="table-container">
+<table>
+
 <tr>
     <th>ID</th>
-    <th>Name</th>
+    <th>Book</th>
     <th>Price</th>
     <th>Image</th>
     <th>Category</th>
@@ -21,13 +123,13 @@
 <tr>
     <td>{{ book[0] }}</td>
     <td>{{ book[1] }}</td>
-    <td>{{ book[2] }}</td>
+    <td>₹{{ book[2] }}</td>
     <td>
-        <img src="{{ book[3] }}" width="50">
+        <img src="{{ url_for('static', filename='uploads/' + book[3]) }}" width="60">
     </td>
     <td>{{ book[4] }}</td>
     <td>
-        <a href="{{ url_for('delete_book_action', id=book[0]) }}">
+        <a href="{{ url_for('delete_book_action', id=book[0]) }}" class="delete-btn">
             Delete
         </a>
     </td>
@@ -35,6 +137,9 @@
 {% endfor %}
 
 </table>
+</div>
+
+<a href="/admin" class="back">⬅ Back to Dashboard</a>
 
 </body>
 </html>
